@@ -1,0 +1,6 @@
+{
+  "name": "Ragnarok: The New World",
+  "description": "Official video-led showcase for Ragnarok: The New World — Gravity's cross-platform open-world MMORPG with seamless Midgard exploration, MVP mount taming, 8 classes, and 100+ wardrobe looks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
