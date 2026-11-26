@@ -134,7 +134,7 @@ export const CREATIVE_ANGLES: CreativeAngle[] = [
     headline: 'Midgard Remembers You',
     subheadline: 'Porings, Prontera & MVP hunts rebuilt in 3D with free skill resets.',
     ctaContext: 'Return to Midgard',
-    ctaAction: 'Install Free',
+    ctaAction: 'Play Free Now',
   },
   {
     id: 'explorer',
@@ -143,7 +143,7 @@ export const CREATIVE_ANGLES: CreativeAngle[] = [
     headline: 'One Hero. All 8 Classes.',
     subheadline: 'Climb, swim, and glide across Midgard—shapeshift with the new Druid.',
     ctaContext: 'Choose Your Class',
-    ctaAction: 'Play Free',
+    ctaAction: 'Play Free Now',
   },
   {
     id: 'collector',
@@ -152,7 +152,7 @@ export const CREATIVE_ANGLES: CreativeAngle[] = [
     headline: 'Give Midgard Your Style',
     subheadline: 'Dye outfits, tame boss mounts, and roam with guilds and couples.',
     ctaContext: 'Create Your Hero',
-    ctaAction: 'Play Free',
+    ctaAction: 'Play Free Now',
   },
 ];
 

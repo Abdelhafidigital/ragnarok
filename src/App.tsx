@@ -17,6 +17,7 @@ import { PlayerBenefitsAndCtaSection } from './components/PlayerBenefitsAndCtaSe
 import { SocialProofSection } from './components/SocialProofSection';
 import { PlayerReviewsSection } from './components/PlayerReviewsSection';
 import { ObjectionsSection } from './components/ObjectionsSection';
+import { PlayJourneySection } from './components/PlayJourneySection';
 import { FinalCtaSection } from './components/FinalCtaSection';
 
 export default function App() {
@@ -56,6 +57,7 @@ export default function App() {
         <SocialProofSection lang={lang} />
         <PlayerReviewsSection lang={lang} />
         <ObjectionsSection lang={lang} />
+        <PlayJourneySection lang={lang} />
         <FinalCtaSection activeAngle={activeAngle} lang={lang} />
       </main>
     </div>

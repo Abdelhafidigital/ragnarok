@@ -38,7 +38,7 @@ export function GameExperienceSection({ lang }: GameExperienceSectionProps) {
     <section id="experience" className="py-14 sm:py-24 bg-[#090B10]">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6">
         <div className="mb-8">
-          <div className="text-xs font-medium text-[#E5A93C] mb-2">
+          <div className="text-xs font-medium text-[#E5A93C] mb-2 text-center">
             {t.eyebrow}
           </div>
           <h2

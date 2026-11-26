@@ -51,20 +51,22 @@ export function HeroSection({
       </div>
 
       {/* Bottom-Anchored Compact Hero Copy + CTA 01 (Install Offer Link #1) + Angle Switcher */}
-      <div className="relative z-30 w-full max-w-[1360px] mx-auto px-4 sm:px-6 pb-6 sm:pb-20 pt-24">
-        <div className="max-w-lg">
+      <div className="relative z-30 w-full max-w-[1360px] mx-auto px-4 sm:px-6 pb-6 sm:pb-20 pt-24 text-center">
+        <div className="max-w-4xl mx-auto flex flex-col items-center">
           <div className="text-[11px] sm:text-xs font-medium text-[#E5A93C] mb-1.5">
             {angleCopy.kicker}
           </div>
 
           <h1
             className="font-display font-bold tracking-tight text-[#F5F3EE] leading-[1.05] text-balance"
-            style={{ fontSize: 'clamp(1.75rem, 4.4vw, 4.1rem)' }}
+            style={{
+              fontSize: lang === 'zh-CN' || lang === 'th' ? '44px' : '52px',
+            }}
           >
             {angleCopy.headline}
           </h1>
 
-          <p className="mt-2 sm:mt-3 text-xs sm:text-base text-[#D5DAE3] leading-snug max-w-md">
+          <p className="-mt-[2px] text-xs sm:text-base text-[#D5DAE3] leading-snug max-w-md mx-auto">
             {angleCopy.subheadline}
           </p>
 
@@ -72,24 +74,24 @@ export function HeroSection({
           {(() => {
             const ctaHref = getInstallOfferUrl(`cta_01_hero_${activeAngle.id}`);
             return (
-          <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <a
               href={ctaHref}
               target={ctaHref.startsWith('http') ? '_blank' : undefined}
               rel={ctaHref.startsWith('http') ? 'noreferrer' : undefined}
               role="button"
               onClick={() => trackEvent('CTA HERO', { lang, angle: activeAngle.id })}
-              className="inline-flex items-center gap-3 px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-[#E5A93C] hover:bg-[#F2C15A] text-[#090B10] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5A93C]"
+              className="min-h-[64px] sm:min-h-[72px] inline-flex items-center justify-center gap-4 px-8 sm:px-11 py-3.5 sm:py-4 rounded-xl bg-[#E5A93C] hover:bg-[#F2C15A] text-[#090B10] shadow-[0_12px_32px_rgba(229,169,60,0.35)] transition-all hover:scale-[1.02] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5A93C]"
             >
               <span className="flex flex-col items-start text-left">
-                <span className="text-[10px] sm:text-[11px] font-medium text-[#090B10]/80 leading-tight">
+                <span className="text-xs sm:text-sm font-semibold text-[#090B10]/80 leading-tight">
                   {angleCopy.ctaContext}
                 </span>
-                <span className="text-sm sm:text-base font-bold leading-tight">
+                <span className="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">
                   {angleCopy.ctaAction}
                 </span>
               </span>
-              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+              <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
             </a>
           </div>
             );

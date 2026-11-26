@@ -27,7 +27,7 @@ export function CustomizationSection({ lang }: CustomizationSectionProps) {
           <div className="text-xs font-medium text-[#E5A93C] tracking-wide mb-3">
             {t.kicker}
           </div>
-          <h2 className="font-display font-bold text-[#F5F3EE] leading-tight text-balance text-center text-[28.6px]">
+          <h2 className="font-display font-bold text-[#F5F3EE] leading-tight text-balance text-left text-[28.6px]">
             {t.title}
           </h2>
         </div>

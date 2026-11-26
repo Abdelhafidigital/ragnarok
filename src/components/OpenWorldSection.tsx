@@ -21,8 +21,8 @@ export function OpenWorldSection({ lang }: OpenWorldSectionProps) {
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6">
         <div className="mb-8 max-w-2xl">
           <h2
-            className="font-display font-bold text-[#F5F3EE] leading-tight text-balance text-center"
-            style={{ fontSize: 'clamp(1.85rem, 3.6vw, 3.1rem)' }}
+            className="font-display font-bold text-[#F5F3EE] leading-tight text-balance text-left"
+            style={{ fontSize: '37.6px' }}
           >
             {t.title}
           </h2>
