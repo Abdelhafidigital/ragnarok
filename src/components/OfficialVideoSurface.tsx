@@ -32,31 +32,60 @@ export function OfficialVideoSurface({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [shouldLoad, setShouldLoad] = useState(priority);
+  const [isInViewport, setIsInViewport] = useState(priority);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
 
-  // Defer off-screen video network downloads until the section approaches the viewport
+  // Lazy-load off-screen videos and pause decoders when scrolled out of view for 60fps performance
   useEffect(() => {
-    if (priority || shouldLoad) return;
     const target = containerRef.current;
     if (!target || typeof IntersectionObserver === 'undefined') {
       setShouldLoad(true);
+      setIsInViewport(true);
       return;
     }
 
-    const observer = new IntersectionObserver(
+    const loadObserver = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           setShouldLoad(true);
-          observer.disconnect();
+          loadObserver.disconnect();
         }
       },
       { rootMargin: '350px 0px' },
     );
 
-    observer.observe(target);
-    return () => observer.disconnect();
+    const playObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        setIsInViewport(visible);
+        const video = videoRef.current;
+        if (!video || !shouldLoad) return;
+        if (!visible) {
+          if (!video.paused) {
+            video.pause();
+            setIsPlaying(false);
+          }
+        } else if (video.dataset.userPaused !== 'true' && video.paused) {
+          video
+            .play()
+            .then(() => setIsPlaying(true))
+            .catch(() => {});
+        }
+      },
+      { rootMargin: '120px 0px', threshold: 0.05 },
+    );
+
+    if (!priority && !shouldLoad) {
+      loadObserver.observe(target);
+    }
+    playObserver.observe(target);
+
+    return () => {
+      loadObserver.disconnect();
+      playObserver.disconnect();
+    };
   }, [priority, shouldLoad]);
 
   useEffect(() => {
@@ -71,6 +100,10 @@ export function OfficialVideoSurface({
       if (cancelled) return;
       if (seekSeconds > 0 && video.duration && video.duration > seekSeconds) {
         video.currentTime = seekSeconds;
+      }
+      if (!isInViewport && !priority) {
+        setIsPlaying(false);
+        return;
       }
       video
         .play()
@@ -115,11 +148,11 @@ export function OfficialVideoSurface({
       if (!video.duration || video.duration > seekSeconds) {
         video.currentTime = seekSeconds;
       }
-      if (!isPlaying && video.dataset.userPaused !== 'true') {
+      if (isInViewport && !isPlaying && video.dataset.userPaused !== 'true') {
         video.play().then(() => setIsPlaying(true)).catch(() => {});
       }
     }
-  }, [seekSeconds, shouldLoad]);
+  }, [seekSeconds, shouldLoad, isInViewport]);
 
   const togglePlay = () => {
     const video = videoRef.current;
@@ -188,6 +221,7 @@ export function OfficialVideoSurface({
         data-autoplay-managed="true"
         aria-label={title}
         onCanPlay={() => setVideoReady(true)}
+        onPlaying={() => setVideoReady(true)}
         className="relative z-10 w-full h-full object-cover"
       />
 

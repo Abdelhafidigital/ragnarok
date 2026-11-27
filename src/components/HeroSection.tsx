@@ -77,6 +77,7 @@ export function HeroSection({
           <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <a
               href={ctaHref}
+              data-afbooster-cta="hero"
               target={ctaHref.startsWith('http') ? '_blank' : undefined}
               rel={ctaHref.startsWith('http') ? 'noreferrer' : undefined}
               role="button"

@@ -97,10 +97,15 @@ export const OFFICIAL_STREAMS = {
 
 export function getInstallOfferUrl(_ctaSource?: string): string {
   if (typeof document !== 'undefined') {
-    const offerAnchor = document.getElementById('afbooster-offer-link');
-    const resolved = offerAnchor?.getAttribute('href');
-    if (resolved && resolved !== '#go2offer#' && !resolved.startsWith('#')) {
-      return resolved;
+    const candidates = [
+      document.getElementById('afbooster-offer-link'),
+      ...Array.from(document.querySelectorAll('a[data-afbooster-cta]')),
+    ];
+    for (const anchor of candidates) {
+      const resolved = anchor?.getAttribute('href');
+      if (resolved && resolved !== '#go2offer#' && !resolved.startsWith('#')) {
+        return resolved;
+      }
     }
   }
   return '#go2offer#';

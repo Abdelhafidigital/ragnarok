@@ -81,6 +81,7 @@ export function PlayerBenefitsAndCtaSection({
           </div>
           <a
             href={ctaHref}
+            data-afbooster-cta="middle"
             target={ctaHref.startsWith('http') ? '_blank' : undefined}
             rel={ctaHref.startsWith('http') ? 'noreferrer' : undefined}
             role="button"

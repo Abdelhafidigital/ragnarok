@@ -52,6 +52,7 @@ export function FinalCtaSection({ activeAngle, lang }: FinalCtaSectionProps) {
           <div className="mt-7 flex justify-center">
             <a
               href={ctaHref}
+              data-afbooster-cta="final"
               target={ctaHref.startsWith('http') ? '_blank' : undefined}
               rel={ctaHref.startsWith('http') ? 'noreferrer' : undefined}
               role="button"

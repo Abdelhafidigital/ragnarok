@@ -1,4 +1,9 @@
-export type TrackingEventName = 'PAGE VIEW' | 'CTA HERO' | 'CTA MIDDLE' | 'CTA FINAL';
+export type TrackingEventName =
+  | 'PAGE VIEW'
+  | 'CTA HEADER'
+  | 'CTA HERO'
+  | 'CTA MIDDLE'
+  | 'CTA FINAL';
 
 interface TrackPayload {
   lang?: string;
