@@ -60,7 +60,7 @@ export function Header({ lang, onChangeLang }: HeaderProps) {
   };
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 h-16 sm:h-[72px] bg-[#090B10]/85 backdrop-blur-md border-b border-white/10">
+    <header className="fixed top-0 inset-x-0 z-50 h-16 sm:h-[72px] bg-[#090B10]/85 backdrop-blur-md border-b border-white/10">
       <div className="max-w-[1360px] mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-6">
         <a
           href="#hero"

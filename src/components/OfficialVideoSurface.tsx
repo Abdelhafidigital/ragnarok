@@ -171,6 +171,9 @@ export function OfficialVideoSurface({
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
+      if (audio.readyState === 0) {
+        audio.load();
+      }
       audio.volume = 0.65;
       audio
         .play()
@@ -192,7 +195,9 @@ export function OfficialVideoSurface({
           ref={audioRef}
           src={musicUrl}
           loop
-          preload="none"
+          preload="metadata"
+          onPlay={() => setIsMusicPlaying(true)}
+          onPause={() => setIsMusicPlaying(false)}
           aria-label="Ragnarok: The New World soundtrack"
         />
       )}
@@ -226,7 +231,7 @@ export function OfficialVideoSurface({
       />
 
       {showControls && !isBackground && (
-        <div className={`absolute z-30 flex items-center gap-2 ${controlsClassName}`}>
+        <div className={`absolute z-40 flex items-center gap-2 ${controlsClassName}`}>
           {musicUrl && (
             <button
               type="button"

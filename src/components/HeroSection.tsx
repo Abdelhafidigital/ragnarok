@@ -29,7 +29,7 @@ export function HeroSection({
       className="relative w-full h-[88svh] sm:h-screen min-h-[580px] sm:min-h-[760px] max-h-[1040px] flex items-end overflow-hidden border-b border-white/10"
     >
       {/* Full-bleed Official Gameplay Video */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0">
         <OfficialVideoSurface
           mp4Url={HERO_VIDEO.mp4Url}
           hlsUrl={HERO_VIDEO.hlsUrl}
@@ -38,7 +38,7 @@ export function HeroSection({
           title={HERO_VIDEO.title}
           showControls={true}
           priority={true}
-          controlsClassName="top-20 right-4 sm:top-auto sm:bottom-4 sm:right-4"
+          controlsClassName="top-20 right-4 sm:top-auto sm:bottom-5 sm:right-6"
         />
         <div
           aria-hidden="true"
@@ -51,8 +51,8 @@ export function HeroSection({
       </div>
 
       {/* Bottom-Anchored Compact Hero Copy + CTA 01 (Install Offer Link #1) + Angle Switcher */}
-      <div className="relative z-30 w-full max-w-[1360px] mx-auto px-4 sm:px-6 pb-6 sm:pb-20 pt-24 text-center">
-        <div className="max-w-4xl mx-auto flex flex-col items-center">
+      <div className="relative z-30 pointer-events-none w-full max-w-[1360px] mx-auto px-4 sm:px-6 pb-6 sm:pb-20 pt-24 text-center">
+        <div className="max-w-4xl mx-auto flex flex-col items-center pointer-events-auto">
           <div className="text-[11px] sm:text-xs font-medium text-[#E5A93C] mb-1.5">
             {angleCopy.kicker}
           </div>
